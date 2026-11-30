@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DAA Lab Solutions · 23ADS1506</title>
+<meta name="description" content="Design & Analysis of Algorithms lab practicals solved in C with algorithm and complexity analysis.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🧮</text></svg>">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Source+Sans+3:wght@400;600;700&display=swap">
+<style>
+:root{--bg:#f3f5f8;--card:#fff;--ink:#16212c;--mute:#5b6875;--line:#d9dfe6;--acc:#1b55e0;--code:#0f1720;--codeink:#e6edf3}
+@media(prefers-color-scheme:dark){:root{--bg:#10151b;--card:#18202a;--ink:#e6edf3;--mute:#93a1b0;--line:#2a3541;--acc:#6e9bff}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:1rem}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Source Sans 3",system-ui,sans-serif;display:flex}
+nav{position:sticky;top:0;height:100vh;width:260px;flex:none;overflow:auto;padding:1.5rem 1rem;border-right:1px solid var(--line)}
+nav h1{font:700 1.15rem/1.3 "Source Sans 3",sans-serif;margin:0 0 .3rem}
+nav p{margin:0 0 1.2rem;color:var(--mute);font-size:.9rem}
+nav a{display:block;padding:.35rem .6rem;border-radius:6px;color:var(--ink);text-decoration:none;font-size:.95rem}
+nav a:hover,nav a:focus-visible{background:var(--card);outline:2px solid var(--acc)}
+nav a b{font-family:"Fira Code",monospace;font-weight:500;color:var(--acc);margin-right:.4rem}
+main{flex:1;min-width:0;max-width:880px;padding:2rem 1.5rem 4rem;margin:0 auto}
+header.top{margin-bottom:2rem}
+header.top h2{font-size:2rem;line-height:1.2;margin:0 0 .5rem}
+header.top p{color:var(--mute);margin:0}
+section{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:1.5rem;margin-bottom:2rem}
+section h3{margin:0 0 .2rem;font-size:1.4rem}
+.tag{color:var(--acc);font-weight:600;font-size:.95rem;margin:0 0 1rem}
+h4{margin:1.4rem 0 .4rem;font-size:1.05rem}
+.q{border-left:4px solid var(--acc);padding:.2rem 0 .2rem 1rem;white-space:pre-line}
+.wrap{position:relative}
+pre{margin:0;background:var(--code);color:var(--codeink);border-radius:8px;padding:1rem;overflow-x:auto;font:400 .85rem/1.55 "Fira Code",monospace}
+pre.out{background:transparent;color:var(--ink);border:1px dashed var(--line);white-space:pre-wrap}
+button{position:absolute;top:.5rem;right:.5rem;background:#2b3744;color:#e6edf3;border:0;border-radius:6px;padding:.25rem .7rem;font:inherit;font-size:.8rem;cursor:pointer}
+button:focus-visible{outline:2px solid var(--acc)}
+ol,ul{margin:.3rem 0;padding-left:1.4rem}
+table{border-collapse:collapse;width:100%;max-width:420px}
+td,th{border:1px solid var(--line);padding:.35rem .7rem;text-align:left}
+th{background:var(--bg)}
+footer{color:var(--mute);font-size:.9rem;text-align:center}
+@media(max-width:820px){body{display:block}nav{position:static;height:auto;width:auto;border:0;border-bottom:1px solid var(--line)}nav a{display:inline-block}main{padding:1.2rem 1rem 3rem}}
+</style>
+</head>
+<body>
+<nav aria-label="Practicals">
+<h1>DAA Lab Solutions</h1>
+<p>23ADS1506 · AIDS · YCCE</p>
+<div id="links"></div>
+</nav>
+<main>
+<header class="top">
+<h2>Design &amp; Analysis of Algorithms: Practicals in C</h2>
+<p>All 10 practicals plus the two-pointers practice problem. Each has the question, a short algorithm, a C program, sample output and complexity.</p>
+</header>
+<div id="content"></div>
+<footer>Compile with <code>gcc file.c -o out</code> and run <code>./out</code>. Built for lab revision at prathambhagat.me.</footer>
+</main>
+
+<script>
+const P=[
+{id:"p1",n:"1",title:"Insertion and Selection Sort",tag:"Time complexity · MSPA 1",
+q:`Write a program for Insertion and Selection sorting algorithms for best case, average case and worst case. Also analyze its time complexity.`,
+algo:["Insertion sort: take each element and shift larger elements on its left one place right, then insert it.","Selection sort: for each position find the minimum of the remaining part and swap it in.","Count comparisons for a sorted (best), mixed (average) and reversed (worst) array."],
+code:String.raw`#include <stdio.h>
+
+int insertion(int a[], int n) {
+    int c = 0;
+    for (int i = 1; i < n; i++) {
+        int key = a[i], j = i - 1;
+        while (j >= 0) {
+            c++;
+            if (a[j] > key) { a[j + 1] = a[j]; j--; }
+            else break;
+        }
+        a[j + 1] = key;
+    }
+    return c;
+}
+
+int selection(int a[], int n) {
+    int c = 0;
+    for (int i = 0; i < n - 1; i++) {
+        int m = i;
+        for (int j = i + 1; j < n; j++) {
+            c++;
+            if (a[j] < a[m]) m = j;
+        }
+        int t = a[i]; a[i] = a[m]; a[m] = t;
+    }
+    return c;
+}
+
+int main() {
+    int n = 8;
+    int best[]  = {1, 2, 3, 4, 5, 6, 7, 8};
+    int avg[]   = {5, 2, 8, 1, 9, 3, 7, 4};
+    int worst[] = {8, 7, 6, 5, 4, 3, 2, 1};
+    int *tests[3] = {best, avg, worst};
+    const char *name[3] = {"Best", "Average", "Worst"};
+
+    for (int k = 0; k < 3; k++) {
+        int a[8], b[8];
+        for (int i = 0; i < n; i++) a[i] = b[i] = tests[k][i];
+        int ci = insertion(a, n);
+        int cs = selection(b, n);
+        printf("%-8s Insertion comparisons = %d, Selection comparisons = %d\n", name[k], ci, cs);
+    }
+    return 0;
+}`,
+out:`Best     Insertion comparisons = 7, Selection comparisons = 28
+Average  Insertion comparisons = 18, Selection comparisons = 28
+Worst    Insertion comparisons = 28, Selection comparisons = 28`,
+tbl:[["Insertion","O(n)","O(n²)","O(n²)","O(1)"],["Selection","O(n²)","O(n²)","O(n²)","O(1)"]],
+time:"Best / Average / Worst as shown in the table.",space:"O(1) extra space for both."},
+
+{id:"p2",n:"2",title:"Two Sum (Sorted Array)",tag:"Time complexity · MSPA 1",
+q:`Given a 1-indexed array of integers that is already sorted in non-decreasing order, find two numbers such that they add up to a specific target. Return the indices [index1, index2], each incremented by one.
+
+Input: numbers = [2,7,11,15], target = 9
+Output: [1,2]`,
+algo:["Keep one pointer at the start (left) and one at the end (right).","If the sum equals the target, print the 1-based indices.","If the sum is smaller, move left forward; if larger, move right backward.","Stop when the pointers meet."],
+code:String.raw`#include <stdio.h>
+
+int main() {
+    int n, target;
+    printf("Enter n: ");
+    scanf("%d", &n);
+    int a[n];
+    printf("Enter %d sorted numbers: ", n);
+    for (int i = 0; i < n; i++) scanf("%d", &a[i]);
+    printf("Enter target: ");
+    scanf("%d", &target);
+
+    int left = 0, right = n - 1;
+    while (left < right) {
+        int sum = a[left] + a[right];
+        if (sum == target) {
+            printf("[%d, %d]\n", left + 1, right + 1);
+            return 0;
+        } else if (sum < target) left++;
+        else right--;
+    }
+    printf("No pair found\n");
+    return 0;
+}`,
+out:`Enter n: 4
+Enter 4 sorted numbers: 2 7 11 15
+Enter target: 9
+[1, 2]`,
+time:"O(n). Each pointer moves at most n steps. (Brute force would be O(n²).)",space:"O(1)."},
+
+{id:"p3",n:"3",title:"Reverse a String",tag:"Time complexity · MSPA 1",
+q:`Write a function that reverses a string. The input string is given as an array of characters s. Analyze its time complexity using the brute force approach and the two pointers approach.
+
+Input: s = ["h","e","l","l","o"]
+Output: ["o","l","l","e","h"]`,
+algo:["Brute force: copy characters from the end into a temporary array, then copy back.","Two pointers: swap s[left] and s[right], move left up and right down until they cross."],
+code:String.raw`#include <stdio.h>
+#include <string.h>
+
+void reverseBrute(char s[], int n) {
+    char temp[100];
+    for (int i = 0; i < n; i++) temp[i] = s[n - 1 - i];
+    for (int i = 0; i < n; i++) s[i] = temp[i];
+}
+
+void reverseTwoPointers(char s[], int n) {
+    for (int l = 0, r = n - 1; l < r; l++, r--) {
+        char t = s[l];
+        s[l] = s[r];
+        s[r] = t;
+    }
+}
+
+int main() {
+    char a[] = "hello", b[] = "hello";
+    int n = strlen(a);
+
+    reverseBrute(a, n);
+    reverseTwoPointers(b, n);
+
+    printf("Brute force  : %s\n", a);
+    printf("Two pointers : %s\n", b);
+    return 0;
+}`,
+out:`Brute force  : olleh
+Two pointers : olleh`,
+tbl:[["Brute force","O(n)","O(n)"],["Two pointers","O(n)","O(1)"]],tblHead:["Approach","Time","Space"],
+time:"Both are O(n). Two pointers does about n/2 swaps and needs no extra array.",space:"Brute force O(n), two pointers O(1)."},
+
+{id:"p4",n:"4",title:"Recursive Fibonacci",tag:"Recursion · MSPA 2",
+q:`Implement a recursive algorithm that calculates the Fibonacci of a number n and analyze its time complexity.
+
+f(n) = n  if n = 0 or n = 1
+f(n) = f(n-1) + f(n-2)  for n > 1`,
+algo:["Base case: if n is 0 or 1, return n.","Otherwise return fib(n-1) + fib(n-2).","Recurrence: T(n) = T(n-1) + T(n-2) + O(1), which grows exponentially."],
+code:String.raw`#include <stdio.h>
+
+int fib(int n) {
+    if (n == 0 || n == 1) return n;
+    return fib(n - 1) + fib(n - 2);
+}
+
+int main() {
+    int n;
+    printf("Enter n: ");
+    scanf("%d", &n);
+
+    printf("Fibonacci series: ");
+    for (int i = 0; i < n; i++) printf("%d ", fib(i));
+    printf("\nfib(%d) = %d\n", n, fib(n));
+    return 0;
+}`,
+out:`Enter n: 10
+Fibonacci series: 0 1 1 2 3 5 8 13 21 34
+fib(10) = 55`,
+time:"O(2ⁿ) (tight bound is O(φⁿ), φ ≈ 1.618). The same subproblems are recomputed many times.",space:"O(n), the depth of the recursion stack."},
+
+{id:"p5",n:"5",title:"Fractional Knapsack",tag:"Greedy · MSPA 2",
+q:`A truck can carry at most 100 kg. Each package has a weight and a value, and a package can be split. Implement the Fractional Knapsack algorithm to find the maximum total value that can be transported. Analyze its time complexity.
+
+Example: P1 (10 kg, ₹60), P2 (20 kg, ₹100), P3 (30 kg, ₹120), capacity 50 kg
+Maximum Total Value = ₹60 + ₹100 + ₹80 = ₹240`,
+algo:["Compute value/weight ratio for every package.","Sort packages by ratio in descending order.","Take whole packages while they fit.","For the first package that does not fit, take the fraction that fills the remaining capacity, then stop."],
+code:String.raw`#include <stdio.h>
+#include <stdlib.h>
+
+typedef struct { char name[4]; float w, v; } Item;
+
+int cmp(const void *a, const void *b) {
+    Item *x = (Item *)a, *y = (Item *)b;
+    float r1 = x->v / x->w, r2 = y->v / y->w;
+    return (r1 < r2) - (r1 > r2);      /* higher ratio first */
+}
+
+int main() {
+    Item it[] = {{"P1", 10, 60}, {"P2", 20, 100}, {"P3", 30, 120}};
+    int n = 3;
+    float cap = 50, total = 0;
+
+    qsort(it, n, sizeof(Item), cmp);
+
+    for (int i = 0; i < n && cap > 0; i++) {
+        if (it[i].w <= cap) {
+            cap -= it[i].w;
+            total += it[i].v;
+            printf("Select Package %s (%.0f kg, Rs %.0f)\n", it[i].name, it[i].w, it[i].v);
+            printf("Remaining capacity = %.0f kg\n", cap);
+        } else {
+            float val = it[i].v * cap / it[i].w;
+            printf("Take %.0f kg out of %.0f kg from Package %s\n", cap, it[i].w, it[i].name);
+            printf("Value obtained from %s = Rs %.0f\n", it[i].name, val);
+            total += val;
+            cap = 0;
+        }
+    }
+    printf("Maximum Total Value = Rs %.0f\n", total);
+    return 0;
+}`,
+out:`Select Package P1 (10 kg, Rs 60)
+Remaining capacity = 40 kg
+Select Package P2 (20 kg, Rs 100)
+Remaining capacity = 20 kg
+Take 20 kg out of 30 kg from Package P3
+Value obtained from P3 = Rs 80
+Maximum Total Value = Rs 240`,
+time:"O(n log n), dominated by sorting. The selection loop is O(n).",space:"O(1) extra (sorting in place)."},
+
+{id:"p6",n:"6",title:"Capacity to Ship Packages Within D Days",tag:"Greedy · MSPA 2",
+q:`A conveyor belt has packages that must be shipped within days days. The ith package has weight weights[i]. Each day we load packages in the given order without exceeding the ship capacity. Return the least capacity that ships everything within days.
+
+Input: weights = [1,2,3,4,5,6,7,8,9,10], days = 5
+Output: 15`,
+algo:["The answer lies between max(weights) and sum(weights).","Binary search on capacity. For a capacity mid, greedily load packages in order and count days needed (start a new day when the load would exceed mid).","If days needed ≤ days, try a smaller capacity (hi = mid); otherwise try larger (lo = mid + 1)."],
+code:String.raw`#include <stdio.h>
+
+/* greedy check: can we ship within 'days' using capacity 'cap'? */
+int canShip(int w[], int n, int days, int cap) {
+    int d = 1, load = 0;
+    for (int i = 0; i < n; i++) {
+        if (load + w[i] > cap) { d++; load = 0; }
+        load += w[i];
+    }
+    return d <= days;
+}
+
+int main() {
+    int w[] = {1, 2, 3, 4, 5, 6, 7, 8, 9, 10};
+    int n = 10, days = 5;
+
+    int lo = 0, hi = 0;
+    for (int i = 0; i < n; i++) {
+        if (w[i] > lo) lo = w[i];
+        hi += w[i];
+    }
+
+    while (lo < hi) {
+        int mid = (lo + hi) / 2;
+        if (canShip(w, n, days, mid)) hi = mid;
+        else lo = mid + 1;
+    }
+    printf("Least ship capacity = %d\n", lo);
+    return 0;
+}`,
+out:`Least ship capacity = 15`,
+time:"O(n · log(sum − max)). Each greedy check is O(n) and binary search takes log(sum) steps.",space:"O(1)."},
+
+{id:"p7",n:"7",title:"Best Time to Buy and Sell Stock",tag:"MSPA 3",
+q:`You are given an array prices where prices[i] is the price of a stock on the ith day. Choose a single day to buy and a different day in the future to sell to maximize profit. Return the maximum profit, or 0 if no profit is possible.`,
+algo:["Track the minimum price seen so far.","For each day, profit = price − minimum so far; update the best profit.","Update the minimum price. One pass is enough."],
+code:String.raw`#include <stdio.h>
+
+int maxProfit(int prices[], int n) {
+    int minPrice = prices[0], best = 0;
+    for (int i = 1; i < n; i++) {
+        if (prices[i] < minPrice) minPrice = prices[i];
+        else if (prices[i] - minPrice > best) best = prices[i] - minPrice;
+    }
+    return best;
+}
+
+int main() {
+    int prices[] = {7, 1, 5, 3, 6, 4};
+    int n = sizeof(prices) / sizeof(prices[0]);
+    printf("Maximum profit = %d\n", maxProfit(prices, n));
+    return 0;
+}`,
+out:`Maximum profit = 5`,
+time:"O(n), a single pass. (Brute force over all pairs is O(n²).)",space:"O(1)."},
+
+{id:"p8",n:"8",title:"Number of Islands",tag:"Backtracking (DFS) · MSPA 3",
+q:`Given an m × n binary grid of '1's (land) and '0's (water), return the number of islands. An island is formed by connecting adjacent lands horizontally or vertically.
+
+Input: grid = [["1","1","1","1","0"],["1","1","0","1","0"],["1","1","0","0","0"],["0","0","0","0","0"]]
+Output: 1`,
+algo:["Scan every cell of the grid.","When a '1' is found, increase the island count and run DFS from it.","DFS marks the cell as '0' (visited) and explores up, down, left, right.","Stop DFS at the boundary or at water."],
+code:String.raw`#include <stdio.h>
+
+#define M 4
+#define N 5
+
+char grid[M][N] = {
+    {'1','1','1','1','0'},
+    {'1','1','0','1','0'},
+    {'1','1','0','0','0'},
+    {'0','0','0','0','0'}
+};
+
+void dfs(int i, int j) {
+    if (i < 0 || j < 0 || i >= M || j >= N || grid[i][j] != '1') return;
+    grid[i][j] = '0';              /* mark visited */
+    dfs(i + 1, j);
+    dfs(i - 1, j);
+    dfs(i, j + 1);
+    dfs(i, j - 1);
+}
+
+int main() {
+    int count = 0;
+    for (int i = 0; i < M; i++)
+        for (int j = 0; j < N; j++)
+            if (grid[i][j] == '1') {
+                count++;
+                dfs(i, j);
+            }
+    printf("Number of islands = %d\n", count);
+    return 0;
+}`,
+out:`Number of islands = 1`,
+time:"O(m × n). Every cell is visited a constant number of times.",space:"O(m × n) in the worst case for the recursion stack."},
+
+{id:"p9",n:"9",title:"Letter Combinations of a Phone Number",tag:"Backtracking · MSPA 4",
+q:`Given a string containing digits from 2-9, return all possible letter combinations the number could represent (telephone keypad mapping). Return the answer in any order.
+
+Input: digits = "23"
+Output: ["ad","ae","af","bd","be","bf","cd","ce","cf"]
+
+Input: digits = "2"
+Output: ["a","b","c"]`,
+algo:["Map each digit to its letters (2 → abc, 3 → def, … 9 → wxyz).","Recursive function takes the current digit position.","For each letter of that digit, place it in the current combination and recurse to the next digit.","When all digits are used, print the combination, then backtrack to try the next letter."],
+code:String.raw`#include <stdio.h>
+#include <string.h>
+
+const char *map[] = {"", "", "abc", "def", "ghi", "jkl", "mno", "pqrs", "tuv", "wxyz"};
+char cur[20];
+
+void backtrack(char *digits, int i) {
+    if (digits[i] == '\0') {
+        printf("%s ", cur);
+        return;
+    }
+    for (const char *p = map[digits[i] - '0']; *p; p++) {
+        cur[i] = *p;
+        backtrack(digits, i + 1);
+    }
+}
+
+int main() {
+    char digits[15];
+    printf("Enter digits (2-9): ");
+    scanf("%14s", digits);
+
+    memset(cur, 0, sizeof(cur));
+    if (digits[0] != '\0') backtrack(digits, 0);
+    printf("\n");
+    return 0;
+}`,
+out:`Enter digits (2-9): 23
+ad ae af bd be bf cd ce cf`,
+time:"O(4ⁿ · n), where n is the number of digits. Each digit has at most 4 letters and each combination takes O(n) to print.",space:"O(n) for the recursion depth and the current combination."},
+
+{id:"p10",n:"10",title:"N-Queens",tag:"Backtracking · MSPA 4",
+q:`Place N queens on an N × N chessboard such that no two queens threaten each other (same row, column or diagonal). Find all possible arrangements of N queens on the board.`,
+algo:["Place one queen per row, starting from row 0.","For the current row, try every column and check it is safe: no earlier queen in the same column or on a diagonal.","If safe, place the queen and recurse to the next row.","If all N rows are filled, print the board. Then backtrack and try the next column."],
+code:String.raw`#include <stdio.h>
+#include <stdlib.h>
+
+int n, pos[20], count = 0;   /* pos[row] = column of the queen */
+
+int isSafe(int row, int col) {
+    for (int i = 0; i < row; i++)
+        if (pos[i] == col || abs(pos[i] - col) == row - i)
+            return 0;
+    return 1;
+}
+
+void solve(int row) {
+    if (row == n) {
+        count++;
+        printf("Solution %d:\n", count);
+        for (int i = 0; i < n; i++) {
+            for (int j = 0; j < n; j++)
+                printf("%c ", pos[i] == j ? 'Q' : '.');
+            printf("\n");
+        }
+        printf("\n");
+        return;
+    }
+    for (int col = 0; col < n; col++)
+        if (isSafe(row, col)) {
+            pos[row] = col;
+            solve(row + 1);
+        }
+}
+
+int main() {
+    printf("Enter N: ");
+    scanf("%d", &n);
+    solve(0);
+    printf("Total solutions = %d\n", count);
+    return 0;
+}`,
+out:`Enter N: 4
+Solution 1:
+. Q . .
+. . . Q
+Q . . .
+. . Q .
+
+Solution 2:
+. . Q .
+Q . . .
+. . . Q
+. Q . .
+
+Total solutions = 2`,
+time:"O(N!) in the worst case. Row 0 has N choices, row 1 at most N−1, and so on; pruning cuts most branches.",space:"O(N) for the pos array and the recursion depth."},
+
+{id:"pp",n:"★",title:"Practice: Is Subsequence",tag:"Two pointers practice problem",
+q:`Given two strings s and t, return true if s is a subsequence of t, or false otherwise. A subsequence is formed by deleting some (possibly none) characters without changing the relative order of the rest ("ace" is a subsequence of "abcde" but "aec" is not).
+
+Input: s = "abc", t = "ahbgdc"
+Output: true`,
+algo:["Pointer i on s, pointer j on t.","Move j through t one character at a time; when t[j] equals s[i], move i forward.","If i reaches the end of s, every character was found in order: true. Otherwise false."],
+code:String.raw`#include <stdio.h>
+
+int isSubsequence(char *s, char *t) {
+    int i = 0;
+    for (int j = 0; s[i] && t[j]; j++)
+        if (s[i] == t[j]) i++;
+    return s[i] == '\0';
+}
+
+int main() {
+    char s[] = "abc", t[] = "ahbgdc";
+    printf("%s\n", isSubsequence(s, t) ? "true" : "false");
+    return 0;
+}`,
+out:`true`,
+time:"O(n), where n = length of t. One pass with two pointers.",space:"O(1)."}
+];
+
+const esc=s=>s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+document.getElementById("links").innerHTML=P.map(p=>`<a href="#${p.id}"><b>${p.n}</b>${p.title}</a>`).join("");
+document.getElementById("content").innerHTML=P.map((p,k)=>{
+  const head=p.tblHead||(p.tbl&&p.tbl[0].length===5?["Algorithm","Best","Average","Worst","Space"]:null);
+  const tbl=p.tbl?`<table><tr>${head.map(h=>`<th>${h}</th>`).join("")}</tr>${p.tbl.map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join("")}</tr>`).join("")}</table>`:"";
+  return `<section id="${p.id}">
+<h3>${p.id==="pp"?"":"Practical "}${p.n==="★"?"":p.n+". "}${p.title}</h3>
+<p class="tag">${p.tag}</p>
+<h4>Question</h4><div class="q">${esc(p.q)}</div>
+<h4>Algorithm</h4><ol>${p.algo.map(a=>`<li>${esc(a)}</li>`).join("")}</ol>
+<h4>C solution</h4><div class="wrap"><pre><code>${esc(p.code)}</code></pre><button type="button" data-k="${k}">Copy</button></div>
+<h4>Sample output</h4><pre class="out">${esc(p.out)}</pre>
+<h4>Complexity</h4>${tbl}<ul><li><b>Time:</b> ${p.time}</li><li><b>Space:</b> ${p.space}</li></ul>
+</section>`}).join("");
+document.addEventListener("click",e=>{
+  const b=e.target.closest("button[data-k]");if(!b)return;
+  navigator.clipboard.writeText(P[b.dataset.k].code).then(()=>{b.textContent="Copied";setTimeout(()=>b.textContent="Copy",1500)});
+});
+</script>
+</body>
+</html>
