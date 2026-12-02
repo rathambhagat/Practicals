@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>DAA Lab Solutions · 23ADS1506</title>
-<meta name="description" content="Design & Analysis of Algorithms lab practicals solved in C with algorithm and complexity analysis.">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🧮</text></svg>">
+<title>AI Lab Practicals</title>
+<meta name="description" content="Artificial Intelligence lab practicals in Python with aim, theory, algorithm, code, output, and conclusion.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🤖</text></svg>">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Source+Sans+3:wght@400;600;700&display=swap">
 <style>
 :root{--bg:#f3f5f8;--card:#fff;--ink:#16212c;--mute:#5b6875;--line:#d9dfe6;--acc:#1b55e0;--code:#0f1720;--codeink:#e6edf3}
@@ -13,7 +13,7 @@
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:1rem}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Source Sans 3",system-ui,sans-serif;display:flex}
-nav{position:sticky;top:0;height:100vh;width:260px;flex:none;overflow:auto;padding:1.5rem 1rem;border-right:1px solid var(--line)}
+nav{position:sticky;top:0;height:100vh;width:270px;flex:none;overflow:auto;padding:1.5rem 1rem;border-right:1px solid var(--line)}
 nav h1{font:700 1.15rem/1.3 "Source Sans 3",sans-serif;margin:0 0 .3rem}
 nav p{margin:0 0 1.2rem;color:var(--mute);font-size:.9rem}
 nav a{display:block;padding:.35rem .6rem;border-radius:6px;color:var(--ink);text-decoration:none;font-size:.95rem}
@@ -24,486 +24,725 @@ header.top{margin-bottom:2rem}
 header.top h2{font-size:2rem;line-height:1.2;margin:0 0 .5rem}
 header.top p{color:var(--mute);margin:0}
 section{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:1.5rem;margin-bottom:2rem}
-section h3{margin:0 0 .2rem;font-size:1.4rem}
-.tag{color:var(--acc);font-weight:600;font-size:.95rem;margin:0 0 1rem}
-h4{margin:1.4rem 0 .4rem;font-size:1.05rem}
-.q{border-left:4px solid var(--acc);padding:.2rem 0 .2rem 1rem;white-space:pre-line}
+section h3{margin:0 0 .8rem;font-size:1.4rem}
+h4{margin:1.35rem 0 .4rem;font-size:1.05rem}
+p{margin:.45rem 0}
+.aim{border-left:4px solid var(--acc);padding:.2rem 0 .2rem 1rem}
+.math{font-family:"Fira Code",monospace;font-size:.95rem;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:.4rem .8rem;margin:.5rem 0;display:inline-block}
 .wrap{position:relative}
 pre{margin:0;background:var(--code);color:var(--codeink);border-radius:8px;padding:1rem;overflow-x:auto;font:400 .85rem/1.55 "Fira Code",monospace}
 pre.out{background:transparent;color:var(--ink);border:1px dashed var(--line);white-space:pre-wrap}
-button{position:absolute;top:.5rem;right:.5rem;background:#2b3744;color:#e6edf3;border:0;border-radius:6px;padding:.25rem .7rem;font:inherit;font-size:.8rem;cursor:pointer}
-button:focus-visible{outline:2px solid var(--acc)}
-ol,ul{margin:.3rem 0;padding-left:1.4rem}
-table{border-collapse:collapse;width:100%;max-width:420px}
+button.copy{position:absolute;top:.5rem;right:.5rem;background:#2b3744;color:#e6edf3;border:0;border-radius:6px;padding:.25rem .7rem;font:inherit;font-size:.8rem;cursor:pointer}
+button.copy:focus-visible{outline:2px solid var(--acc)}
+ol,ul{margin:.35rem 0;padding-left:1.4rem}
+table{border-collapse:collapse;width:100%;max-width:580px;margin:.6rem 0}
 td,th{border:1px solid var(--line);padding:.35rem .7rem;text-align:left}
 th{background:var(--bg)}
+.svg-wrap{max-width:380px;margin:.8rem 0}
+.note{color:var(--mute);font-size:.95rem}
 footer{color:var(--mute);font-size:.9rem;text-align:center}
 @media(max-width:820px){body{display:block}nav{position:static;height:auto;width:auto;border:0;border-bottom:1px solid var(--line)}nav a{display:inline-block}main{padding:1.2rem 1rem 3rem}}
 </style>
 </head>
 <body>
 <nav aria-label="Practicals">
-<h1>DAA Lab Solutions</h1>
-<p>23ADS1506 · AIDS · YCCE</p>
+<h1>AI Lab Practicals</h1>
+<p>Artificial Intelligence · Python</p>
 <div id="links"></div>
 </nav>
 <main>
 <header class="top">
-<h2>Design &amp; Analysis of Algorithms: Practicals in C</h2>
-<p>All 10 practicals plus the two-pointers practice problem. Each has the question, a short algorithm, a C program, sample output and complexity.</p>
+<h2>Artificial Intelligence: Lab Practicals in Python</h2>
+<p>All 10 practicals with aim, theory, algorithm, Python code, expected output, and conclusion.</p>
 </header>
 <div id="content"></div>
-<footer>Compile with <code>gcc file.c -o out</code> and run <code>./out</code>. Built for lab revision at prathambhagat.me.</footer>
+<footer>Run with <code>python3 file.py</code>. Built for lab revision at prathambhagat.me.</footer>
 </main>
 
 <script>
 const P=[
-{id:"p1",n:"1",title:"Insertion and Selection Sort",tag:"Time complexity · MSPA 1",
-q:`Write a program for Insertion and Selection sorting algorithms for best case, average case and worst case. Also analyze its time complexity.`,
-algo:["Insertion sort: take each element and shift larger elements on its left one place right, then insert it.","Selection sort: for each position find the minimum of the remaining part and swap it in.","Count comparisons for a sorted (best), mixed (average) and reversed (worst) array."],
-code:String.raw`#include <stdio.h>
+{id:"p1",n:"1",title:"Simple Reflex Agent – Smart Light System",
+aim:"To implement a Simple Reflex Agent for an automatic Smart Light System.",
+theory:`<p>A Simple Reflex Agent is an intelligent agent that makes decisions based only on the current percept or environmental condition.</p>
+<p>It uses condition-action rules to perform an action. It does not maintain previous information or internal memory.</p>
+<p>The smart light system considers two conditions:</p>
+<ul><li>Whether outside light is available.</li><li>Whether a human is present in the room.</li></ul>
+<p>If a human is present and outside light is unavailable, the light is switched ON. Otherwise, it remains OFF.</p>`,
+algo:[
+"Start the program.",
+"Accept outside light availability from the user.",
+"Accept human presence from the user.",
+"Check whether a human is present and outside light is unavailable.",
+"If both conditions are satisfied, switch ON the light.",
+"Otherwise, switch OFF the light.",
+"Stop."
+],
+code:String.raw`outside_light = input("Is outside light available? (yes/no): ").lower()
+human_presence = input("Is human present? (yes/no): ").lower()
+if human_presence == "yes" and outside_light == "no":
+    print("Light is ON")
+else:
+    print("Light is OFF")`,
+outTitle:"Expected Output",
+out:`Is outside light available? (yes/no): no
+Is human present? (yes/no): yes
+Light is ON`,
+conclusion:`<p>Thus, a Simple Reflex Agent was implemented using condition-action rules to automatically control a smart light system based on current environmental conditions.</p>`},
 
-int insertion(int a[], int n) {
-    int c = 0;
-    for (int i = 1; i < n; i++) {
-        int key = a[i], j = i - 1;
-        while (j >= 0) {
-            c++;
-            if (a[j] > key) { a[j + 1] = a[j]; j--; }
-            else break;
-        }
-        a[j + 1] = key;
-    }
-    return c;
+{id:"p2",n:"2",title:"Model-Based Reflex Agent – Hospital Patient Monitoring",
+aim:"To implement a Model-Based Reflex Agent for Hospital Patient Monitoring.",
+theory:`<p>A Model-Based Reflex Agent maintains an internal state representing information about its environment.</p>
+<p>Unlike a Simple Reflex Agent, it can store information and use an internal model to represent environmental conditions that may not be directly observable.</p>
+<p>In this practical, a dictionary is used to maintain patient records. If a patient's condition is critical, the system generates an alert for the doctor.</p>`,
+algo:[
+"Start the program.",
+"Initialize a list containing patient conditions.",
+"Create an empty dictionary to store the internal state.",
+"Traverse the patient list.",
+"Store each patient's condition in the dictionary.",
+"If the condition is critical, generate an alert.",
+"Otherwise, continue monitoring.",
+"Display the final patient records.",
+"Stop."
+],
+code:String.raw`patients = ["Normal", "Critical", "Normal"]
+internal_state = {}
+for i in range(len(patients)):
+    condition = patients[i]
+    internal_state[i + 1] = condition
+    print("Patient", i + 1, ":", condition)
+    if condition == "Critical":
+        print("Alert! Inform the doctor.")
+    else:
+        print("Patient is normal. Continue monitoring.")
+print("\nFinal Patient Records:")
+print(internal_state)`,
+outTitle:"Expected Output",
+out:`Patient 1 : Normal
+Patient is normal. Continue monitoring.
+
+Patient 2 : Critical
+Alert! Inform the doctor.
+
+Patient 3 : Normal
+Patient is normal. Continue monitoring.
+
+Final Patient Records:
+{1: 'Normal', 2: 'Critical', 3: 'Normal'}`,
+conclusion:`<p>Thus, a simplified Model-Based Reflex Agent was implemented to maintain patient records and generate alerts according to patient conditions.</p>
+<p class="note">Note: This implementation demonstrates internal state storage, although its alert decisions depend only on the current patient condition.</p>`},
+
+{id:"p3",n:"3",title:"Greedy Best-First Search",
+aim:"To implement Greedy Best-First Search to find a path from a starting node to a goal node using heuristic values.",
+theory:`<p>Greedy Best-First Search is an informed search algorithm that expands the node estimated to be closest to the goal.</p>
+<p>It uses a heuristic function:</p>
+<div class="math">f(n) = h(n)</div>
+<p>Where:</p>
+<ul><li><i>h(n)</i> = Estimated cost from the current node to the goal.</li><li><i>f(n)</i> = Evaluation value used for node selection.</li></ul>
+<p>The algorithm selects the node with the minimum heuristic value from the open list.</p>
+<p>It does not consider the actual cost already travelled. Therefore, it does not always guarantee an optimal path.</p>
+<h4>Graph</h4>
+<p>Green edges represent the final path: S → B → F → G.</p>`,
+algo:[
+"Initialize the graph and heuristic values.",
+"Insert the starting node into the open list.",
+"Create a visited list and parent dictionary.",
+"Select the node having the minimum heuristic value.",
+"Remove it from the open list and mark it visited.",
+"If the selected node is the goal, terminate the search.",
+"Otherwise, insert its unvisited neighbours into the open list.",
+"Repeat until the goal is found or the open list becomes empty.",
+"Reconstruct the path using the parent dictionary.",
+"Display the visited nodes and final path."
+],
+code:String.raw`graph = {
+    'S': ['A', 'B'],
+    'A': ['C', 'D'],
+    'B': ['E', 'F'],
+    'E': ['H'],
+    'F': ['I', 'G'],
+    'C': [],
+    'D': [],
+    'H': [],
+    'I': [],
+    'G': []
+}
+h = {
+    'S': 13, 'A': 12, 'B': 4,
+    'C': 7, 'D': 3, 'E': 2,
+    'F': 5, 'H': 4, 'I': 9, 'G': 0
+}
+start = 'S'
+goal = 'G'
+open_list = [start]
+visited = []
+parent = {start: None}
+while open_list:
+    current = open_list[0]
+    for node in open_list:
+        if h[node] < h[current]:
+            current = node
+    open_list.remove(current)
+    visited.append(current)`,
+afterCode:`<h4>Dry Run</h4>
+<table>
+<tr><th>Iteration</th><th>Open list before selection</th><th>Selected node</th></tr>
+<tr><td>1</td><td>S</td><td>S</td></tr>
+<tr><td>2</td><td>A, B</td><td>B</td></tr>
+<tr><td>3</td><td>A, E, F</td><td>E</td></tr>
+<tr><td>4</td><td>A, F, H</td><td>H</td></tr>
+<tr><td>5</td><td>A, F</td><td>F</td></tr>
+<tr><td>6</td><td>A, I, G</td><td>G</td></tr>
+</table>`,
+outTitle:"Expected Output",
+out:`Visited Nodes: ['S', 'B', 'E', 'H', 'F', 'G']
+Path: ['S', 'B', 'F', 'G']`,
+conclusion:`<p>Thus, Greedy Best-First Search was implemented to find a path from the starting node to the goal node using minimum heuristic values.</p>`},
+
+{id:"p4",n:"4",title:"A* Search Algorithm",
+aim:"To implement the A* Search Algorithm to find the optimal path in a weighted grid.",
+theory:`<p>A* is an informed search algorithm that considers both the actual cost travelled and the estimated cost required to reach the goal.</p>
+<p>Its evaluation function is:</p>
+<div class="math">f(n) = g(n) + h(n)</div>
+<p>Where:</p>
+<ul><li><i>g(n)</i> = Actual cost from the starting node to the current node.</li><li><i>h(n)</i> = Estimated cost from the current node to the goal.</li><li><i>f(n)</i> = Estimated total path cost.</li></ul>
+<p>In this practical, Manhattan Distance is used as the heuristic function.</p>
+<div class="math">h(n) = |x<sub>n</sub> − x<sub>g</sub>| + |y<sub>n</sub> − y<sub>g</sub>|</div>
+<p>A* guarantees an optimal solution under appropriate heuristic and search conditions.</p>
+<h4>Grid Visualization</h4>
+<p>Green cells: Optimal path &nbsp; Total cost = 4</p>`,
+algo:[
+"Initialize the weighted grid, start and goal positions.",
+"Insert the starting position into the open list.",
+"Initialize the starting cost as zero.",
+"Calculate f(n) = g(n) + h(n) for nodes in the open list.",
+"Select the node having the minimum evaluation value.",
+"If the selected node is the goal, stop searching.",
+"Generate valid neighbouring positions.",
+"Ignore obstacles and out-of-bound positions.",
+"Calculate and update the actual cost of each neighbour if a cheaper path is found.",
+"Repeat until the goal is reached.",
+"Reconstruct and display the optimal path and total cost."
+],
+code:String.raw`grid = [
+    [1, 1, 5],
+    [1, 'X', 1],
+    [1, 1, 1]
+]
+start = (0, 0)
+goal = (2, 2)
+open_list = [start]
+visited = []
+cost = {start: 0}
+parent = {start: None}
+while open_list:
+    current = open_list[0]
+    for node in open_list:
+        g = cost[node]
+        h = abs(node[0] - goal[0]) + abs(node[1] - goal[1])
+        current_g = cost[current]
+        current_h = abs(current[0] - goal[0]) + abs(current[1] - goal[1])
+        if g + h < current_g + current_h:
+            current = node
+    open_list.remove(current)
+    visited.append(current)
+    if current == goal:
+        break
+    row, col = current`,
+outTitle:"Expected Output",
+out:`Optimal Path: [(0, 0), (1, 0), (2, 0), (2, 1), (2, 2)]
+Total Cost: 4`,
+conclusion:`<p>Thus, the A* Search Algorithm was implemented to find the optimal path in a weighted grid using actual cost and Manhattan Distance.</p>`},
+
+{id:"p5",n:"5",title:"Map Coloring Using Min-Conflicts Algorithm",
+aim:"To implement the Map Coloring Problem using the Min-Conflicts algorithm with three colors.",
+theory:`<p>Map Coloring is a Constraint Satisfaction Problem (CSP) in which colors are assigned to different regions such that no two adjacent regions have the same color.</p>
+<p>A CSP consists of three components:</p>
+<table>
+<tr><th>Component</th><th>Description</th></tr>
+<tr><td>Variables</td><td>Regions A, B, C, D, E</td></tr>
+<tr><td>Domain</td><td>Red, Green, Blue</td></tr>
+<tr><td>Constraints</td><td>Adjacent regions must have different colors</td></tr>
+</table>
+<p>Min-Conflicts is a local search algorithm that starts with an initial assignment and repeatedly modifies conflicted variables to minimize the number of constraint violations.</p>
+<h4>Graph Coloring</h4>
+<ul><li>Initial assignment</li><li>Valid assignment</li></ul>`,
+algo:[
+"Initialize the graph representing adjacent regions.",
+"Define the available colors.",
+"Assign initial colors to all regions.",
+"Calculate the number of conflicts for each region.",
+"Identify all conflicted regions.",
+"If no conflicts exist, terminate the algorithm.",
+"Randomly select a conflicted region.",
+"Assign the color that produces the minimum number of conflicts.",
+"Repeat for a maximum of 1000 iterations.",
+"Display the final color assignment."
+],
+code:String.raw`import random
+
+graph = {
+    'A': ['B', 'C'],
+    'B': ['A', 'C', 'D'],
+    'C': ['A', 'B', 'D', 'E'],
+    'D': ['B', 'C', 'E'],
+    'E': ['C', 'D']
+}
+colors = ['Red', 'Green', 'Blue']
+assignment = {
+    'A': 'Red',
+    'B': 'Red',
+    'C': 'Green',
+    'D': 'Blue',
+    'E': 'Red'
 }
 
-int selection(int a[], int n) {
-    int c = 0;
-    for (int i = 0; i < n - 1; i++) {
-        int m = i;
-        for (int j = i + 1; j < n; j++) {
-            c++;
-            if (a[j] < a[m]) m = j;
-        }
-        int t = a[i]; a[i] = a[m]; a[m] = t;
-    }
-    return c;
+def count_conflicts(region, color):
+    count = 0
+    for neighbour in graph[region]:
+        if assignment[neighbour] == color:
+            count += 1
+    return count
+
+for i in range(1000):
+    conflicted = []
+    for region in graph:
+        if count_conflicts(region, assignment[region]) > 0:
+            conflicted.append(region)`,
+outTitle:"Possible Output",
+out:`Final Map Coloring:
+A : Blue
+B : Red
+C : Green
+D : Blue
+E : Red`,
+afterOut:`<p class="note">The algorithm uses random selection, so its execution may vary. Min-Conflicts does not guarantee convergence for every CSP.</p>`,
+conclusion:`<p>Thus, the Min-Conflicts algorithm was implemented to solve the Map Coloring Problem by minimizing conflicts between adjacent regions.</p>`},
+
+{id:"p6",n:"6",title:"Tic-Tac-Toe Using Minimax and Alpha-Beta Pruning",
+aim:"To implement the Tic-Tac-Toe game using the Minimax algorithm with Alpha-Beta Pruning.",
+theory:`<p>Minimax is an adversarial search algorithm used in two-player games such as chess and Tic-Tac-Toe.</p>
+<p>It assumes that both players play optimally.</p>
+<p>There are two types of players:</p>
+<ul><li>MAX player (Computer O): Attempts to maximize the score.</li><li>MIN player (Human X): Attempts to minimize the score.</li></ul>
+<p>The evaluation function assigns the following scores:</p>
+<table>
+<tr><th>Game condition</th><th>Score</th></tr>
+<tr><td>Computer wins</td><td>+1</td></tr>
+<tr><td>Human wins</td><td>-1</td></tr>
+<tr><td>Draw</td><td>0</td></tr>
+</table>
+<h4>Alpha-Beta Pruning</h4>
+<p>Alpha-Beta Pruning is an optimization of the Minimax algorithm that eliminates branches that cannot influence the final decision.</p>
+<ul><li>Alpha: Best value currently guaranteed to the maximizing player.</li><li>Beta: Best upper bound currently available to the minimizing player.</li></ul>
+<p>Pruning occurs when:</p>
+<div class="math">β ≤ α</div>
+<p>Once MAX has a score of 1, a MIN branch bounded by 0 cannot improve the decision.</p>`,
+algo:[
+"Initialize an empty Tic-Tac-Toe board.",
+"Define a function to display the board.",
+"Define a function to check winning combinations.",
+"Accept a valid move from the human player.",
+"Check whether the human has won or the game is drawn.",
+"For each available computer move, call the Minimax function.",
+"Recursively evaluate maximizing and minimizing moves.",
+"Update alpha and beta values.",
+"Prune unnecessary branches when beta becomes less than or equal to alpha.",
+"Select the computer move with the highest score.",
+"Repeat until a player wins or the game ends in a draw."
+],
+code:String.raw`board = [" " for i in range(9)]
+
+def display():
+    print()
+    for i in range(0, 9, 3):
+        print(board[i], "|", board[i+1], "|", board[i+2])
+    print()
+
+def winner(player):
+    win = [
+        [0, 1, 2], [3, 4, 5], [6, 7, 8],
+        [0, 3, 6], [1, 4, 7], [2, 5, 8],
+        [0, 4, 8], [2, 4, 6]
+    ]
+
+    for line in win:
+        if board[line[0]] == board[line[1]] == board[line[2]] == player:
+            return True
+
+    return False
+
+def minimax(is_max, alpha, beta):
+
+    if winner("O"):
+        return 1
+
+    if winner("X"):
+        return -1
+
+    if " " not in board:
+        return 0
+
+    if is_max:
+        best = -100
+
+        for i in range(9):
+            if board[i] == " ":
+                board[i] = "O"
+
+                score = minimax(False, alpha, beta)
+
+                board[i] = " "
+
+                best = max(best, score)
+                alpha = max(alpha, best)
+
+                if beta <= alpha:
+                    break
+
+        return best
+
+    else:
+        best = 100
+
+        for i in range(9):
+            if board[i] == " ":
+                board[i] = "X"
+
+                score = minimax(True, alpha, beta)
+
+                board[i] = " "
+
+                best = min(best, score)
+                beta = min(beta, best)
+
+                if beta <= alpha:
+                    break
+
+        return best
+
+def computer_move():
+    best_score = -100
+    best_move = -1
+
+    for i in range(9):
+        if board[i] == " ":
+            board[i] = "O"
+
+            score = minimax(False, -100, 100)
+
+            board[i] = " "
+
+            if score > best_score:
+                best_score = score
+                best_move = i
+
+    board[best_move] = "O"
+
+while True:
+    display()
+
+    move = int(input("Enter position (0-8) for X: "))
+
+    if move < 0 or move > 8 or board[move] != " ":
+        print("Invalid move!")
+        continue
+
+    board[move] = "X"
+
+    if winner("X"):
+        display()
+        print("You Win!")
+        break
+
+    if " " not in board:
+        display()
+        print("Draw!")
+        break
+
+    computer_move()
+
+    if winner("O"):
+        display()
+        print("Computer Wins!")
+        break
+
+    if " " not in board:
+        display()
+        print("Draw!")
+        break`,
+afterCode:`<h4>Time Complexity</h4>
+<table>
+<tr><th>Algorithm</th><th>Time complexity</th></tr>
+<tr><td>Minimax</td><td>O(b<sup>d</sup>)</td></tr>
+<tr><td>Alpha-Beta worst case</td><td>O(b<sup>d</sup>)</td></tr>
+<tr><td>Alpha-Beta best case</td><td>O(b<sup>d/2</sup>)</td></tr>
+</table>
+<p>Where <i>b</i> is the branching factor and <i>d</i> is the search depth.</p>`,
+conclusion:`<p>Thus, Tic-Tac-Toe was implemented using Minimax and Alpha-Beta Pruning to select optimal computer moves while reducing unnecessary game-tree exploration.</p>`},
+
+{id:"p7",n:"7",title:"Smart Garden Using Propositional Logic",
+aim:"To implement Propositional Logic and a Truth Table for a Smart Garden System.",
+theory:`<p>Propositional Logic is a knowledge representation technique in Artificial Intelligence that represents statements using Boolean values, either True or False.</p>
+<p>Common logical operators are:</p>
+<table>
+<tr><th>Operator</th><th>Symbol</th><th>Meaning</th></tr>
+<tr><td>AND</td><td>∧</td><td>Conjunction</td></tr>
+<tr><td>OR</td><td>∨</td><td>Disjunction</td></tr>
+<tr><td>NOT</td><td>¬</td><td>Negation</td></tr>
+<tr><td>Implication</td><td>→</td><td>If-then</td></tr>
+<tr><td>Biconditional</td><td>↔</td><td>If and only if</td></tr>
+</table>
+<p>Consider three propositions:</p>
+<ul><li>P: It is sunny.</li><li>Q: The garden is dry.</li><li>R: Water is needed.</li></ul>
+<p>The inference rules are:</p>
+<div class="math">P → Q &nbsp;&nbsp;|&nbsp;&nbsp; Q → R</div>
+<p>Therefore, using hypothetical syllogism:</p>
+<div class="math">P → R</div>
+<p>The supplied program simplifies these rules by directly assigning <code>dry = sunny</code> and <code>water_needed = dry</code>.</p>`,
+algo:[
+"Start the program.",
+"Initialize the proposition sunny as True.",
+"Determine the garden condition based on sunny.",
+"Determine water requirement based on the garden condition.",
+"Display the proposition values.",
+"Generate the truth table by considering both True and False values of sunny.",
+"Stop."
+],
+code:String.raw`print("Smart Garden System")
+
+sunny = True
+
+dry = sunny
+water_needed = dry
+
+print("Is it Sunny Today?", sunny)
+print("Is the Garden Dry?", dry)
+print("Is Water Needed?", water_needed)
+
+print("\nTruth Table")
+print("Sunny | Dry | Water Needed")
+
+for sunny in [True, False]:
+    dry = sunny
+    water = dry
+
+    print(sunny, "|", dry, "|", water)`,
+outTitle:"Expected Output",
+out:`Smart Garden System
+
+Is it Sunny Today? True
+Is the Garden Dry? True
+Is Water Needed? True
+
+Truth Table
+Sunny | Dry | Water Needed
+True  | True  | True
+False | False | False`,
+conclusion:`<p>Thus, Propositional Logic was implemented to demonstrate Boolean reasoning and determine the water requirement of a simplified Smart Garden System.</p>`},
+
+{id:"p8",n:"8",title:"Unification in First-Order Logic",
+aim:"To implement Unification in First-Order Logic and find the substitution that makes two expressions identical.",
+theory:`<p>First-Order Logic (FOL) is a knowledge representation technique that represents objects, properties, variables and relationships.</p>
+<p>Unification is the process of finding substitutions that make two logical expressions identical.</p>
+<p>The substitution that makes expressions identical without unnecessary restrictions is called the Most General Unifier (MGU).</p>
+<p>Consider:</p>
+<div class="math">P(Neha, x) &nbsp;&nbsp;and&nbsp;&nbsp; P(y, PaniPuri)</div>
+<p>Comparing corresponding arguments:</p>
+<div class="math">y = Neha, &nbsp; x = PaniPuri</div>
+<p>Therefore:</p>
+<div class="math">MGU = { y/Neha, x/PaniPuri }</div>
+<p>After substitution, both expressions become:</p>
+<div class="math">P(Neha, PaniPuri)</div>
+<div class="svg-wrap"><svg viewBox="0 0 340 175" width="100%" xmlns="http://www.w3.org/2000/svg"><rect x="10" y="8" width="150" height="38" rx="6" stroke="#64748b" fill="#64748b" fill-opacity=".1" /><rect x="180" y="8" width="150" height="38" rx="6" stroke="#64748b" fill="#64748b" fill-opacity=".1" /><text x="85" y="31" font-size="13" fill="currentColor" text-anchor="middle">P(Neha, x)</text><text x="255" y="31" font-size="13" fill="currentColor" text-anchor="middle">P(y, PaniPuri)</text><path d="M85 46 V60 H170 V75 M255 46 V60 H170" stroke="#94a3b8" stroke-width="1.5" fill="none" /><rect x="85" y="75" width="170" height="40" rx="5" stroke="#3b82f6" fill="#3b82f6" fill-opacity=".1" /><text x="170" y="91" font-size="12" text-anchor="middle" fill="currentColor">y → Neha</text><text x="170" y="106" font-size="12" text-anchor="middle" fill="currentColor">x → PaniPuri</text><path d="M170 115 V135" stroke="#94a3b8" /><rect x="65" y="135" width="210" height="35" rx="5" stroke="#16a34a" fill="#16a34a" fill-opacity=".1" /><text x="170" y="157" font-size="13" fill="currentColor" text-anchor="middle">P(Neha, PaniPuri)</text></svg></div>`,
+algo:[
+"Initialize two logical expressions.",
+"Create an empty substitution dictionary.",
+"Compare corresponding arguments of both expressions.",
+"If both arguments are identical, continue.",
+"If the first argument is a variable, substitute it with the second argument.",
+"Otherwise, if the second argument is a variable, substitute it with the first argument.",
+"If both are different constants, report unification failure.",
+"Display the substitution dictionary if unification succeeds.",
+"Stop."
+],
+code:String.raw`expression1 = ["Neha", "x"]
+expression2 = ["y", "PaniPuri"]
+substitution = {}
+for i in range(len(expression1)):
+    a = expression1[i]
+    b = expression2[i]
+    if a == b:
+        continue
+    elif a.islower():
+        substitution[a] = b
+    elif b.islower():
+        substitution[b] = a
+    else:
+        print("Unification Failed")
+        break
+else:
+    print("Unification Successful")
+    print("Substitution:", substitution)`,
+outTitle:"Expected Output",
+out:`Unification Successful
+Substitution: {'y': 'Neha', 'x': 'PaniPuri'}`,
+afterOut:`<p><b>Code explanation:</b> The <code>islower()</code> function identifies lowercase variables in this example. The dictionary stores variable substitutions.</p>
+<p class="note">This is a simplified implementation; general FOL unification also requires consistent substitutions, predicate matching and an occurs check.</p>`,
+conclusion:`<p>Thus, Unification in First-Order Logic was implemented to determine substitutions that make two given expressions identical.</p>`},
+
+{id:"p9",n:"9",title:"Nagpur Metro Route Planner Using Forward State-Space Search",
+aim:"To implement Forward State-Space Search to find a route from Sitabuldi to MIHAN.",
+theory:`<p>State-Space Search is a problem-solving technique in Artificial Intelligence in which a problem is represented using states and actions.</p>
+<p>Forward State-Space Search starts from the initial state and applies available actions until the goal state is reached.</p>
+<p>The major components are:</p>
+<table>
+<tr><th>Component</th><th>Example</th></tr>
+<tr><td>Initial state</td><td>Sitabuldi</td></tr>
+<tr><td>Goal state</td><td>MIHAN</td></tr>
+<tr><td>States</td><td>Metro stations</td></tr>
+<tr><td>Actions</td><td>Travel to the next station</td></tr>
+<tr><td>Path cost</td><td>Travel time</td></tr>
+</table>
+<p>This practical uses a FIFO queue, following the Breadth-First Search approach.</p>
+<h4>State-Space Representation</h4>
+<p>Total travel time: <b>25 minutes</b></p>
+<p class="note">Illustrative state-space graph from your practical, not an actual metro timetable.</p>`,
+algo:[
+"Initialize the graph with stations and travel times.",
+"Define the initial and goal states.",
+"Insert the initial state with zero travel time into the queue.",
+"Remove the first state from the queue.",
+"Check whether the state has already been visited.",
+"Mark the current state as visited.",
+"If the current state is the goal, terminate the search.",
+"Otherwise, generate neighbouring states and calculate their accumulated travel time.",
+"Store the parent of each neighbouring state.",
+"Reconstruct the route from goal to start.",
+"Display the route and travel time."
+],
+code:String.raw`graph = {
+    "Sitabuldi": [("Airport", 10)],
+    "Airport": [("New Khapri", 8)],
+    "New Khapri": [("MIHAN", 7)],
+    "MIHAN": []
 }
+start = "Sitabuldi"
+goal = "MIHAN"
+open_list = [(start, 0)]
+visited = []
+parent = {start: None}
+while open_list:
+    current, time = open_list.pop(0)
+    if current in visited:
+        continue
+    visited.append(current)
+    if current == goal:
+        break
+    for neighbour, cost in graph[current]:
+        if neighbour not in visited:
+            open_list.append((neighbour, time + cost))
+            parent[neighbour] = current
+path = []
+current = goal
+while current is not None:
+    path.append(current)
+    current = parent[current]`,
+afterCode:`<h4>Dry Run</h4>
+<table>
+<tr><th>Current state</th><th>Accumulated time</th></tr>
+<tr><td>Sitabuldi</td><td>0 minutes</td></tr>
+<tr><td>Airport</td><td>10 minutes</td></tr>
+<tr><td>New Khapri</td><td>18 minutes</td></tr>
+<tr><td>MIHAN</td><td>25 minutes</td></tr>
+</table>`,
+outTitle:"Expected Output",
+out:`Metro Route: ['Sitabuldi', 'Airport', 'New Khapri', 'MIHAN']
+Total Travel Time: 25 minutes`,
+conclusion:`<p>Thus, Forward State-Space Search was implemented to find a route from the initial state to the goal state by exploring successive states.</p>
+<p class="note">Note: I replaced the hardcoded travel time in your supplied code with the calculated time variable. BFS does not guarantee the minimum travel time for general weighted graphs; Uniform Cost Search would be more appropriate for that purpose.</p>`},
 
-int main() {
-    int n = 8;
-    int best[]  = {1, 2, 3, 4, 5, 6, 7, 8};
-    int avg[]   = {5, 2, 8, 1, 9, 3, 7, 4};
-    int worst[] = {8, 7, 6, 5, 4, 3, 2, 1};
-    int *tests[3] = {best, avg, worst};
-    const char *name[3] = {"Best", "Average", "Worst"};
+{id:"p10",n:"10",title:"Chai Kitchen Using Partial-Order Planning",
+aim:"To implement Partial-Order Planning for preparing tea by defining actions and ordering constraints.",
+theory:`<p>Planning in Artificial Intelligence is the process of determining a sequence of actions required to achieve a particular goal.</p>
+<p>Partial-Order Planning (POP) is a planning technique in which actions are ordered only when necessary.</p>
+<p>It follows the least commitment principle, meaning that unnecessary ordering decisions are avoided.</p>
+<p>The major components of Partial-Order Planning are:</p>
+<table>
+<tr><th>Component</th><th>Description</th></tr>
+<tr><td>Initial state</td><td>Tea is not prepared</td></tr>
+<tr><td>Goal state</td><td>Tea is prepared and served</td></tr>
+<tr><td>Actions</td><td>Boil water, add milk, etc.</td></tr>
+<tr><td>Preconditions</td><td>Conditions required before an action</td></tr>
+<tr><td>Effects</td><td>Changes produced by an action</td></tr>
+<tr><td>Ordering constraints</td><td>Dependencies between actions</td></tr>
+<tr><td>Causal links</td><td>One action satisfies another action's precondition</td></tr>
+</table>
+<h4>Planning Diagram</h4>
+<p>Ordering constraints defined in the supplied practical.</p>`,
+algo:[
+"Start the program.",
+"Define the initial and goal states conceptually.",
+"Create a list of actions required to prepare tea.",
+"Define ordering constraints between dependent actions.",
+"Arrange the actions in an order satisfying the constraints.",
+"Display the tea preparation plan.",
+"Display all ordering constraints.",
+"Stop."
+],
+code:String.raw`tasks = [
+    "Boil Water",
+    "Add Tea Leaves",
+    "Add Milk",
+    "Add Sugar",
+    "Serve Tea"
+]
+constraints = [
+    ("Boil Water", "Add Tea Leaves"),
+    ("Add Tea Leaves", "Add Milk"),
+    ("Add Milk", "Add Sugar"),
+    ("Add Sugar", "Serve Tea")
+]
+print("Tea Preparation Plan:")
+for task in tasks:
+    print(task)
+print("\nOrdering Constraints:")
+for before, after in constraints:
+    print(before, "->", after)`,
+outTitle:"Expected Output",
+out:`Tea Preparation Plan:
 
-    for (int k = 0; k < 3; k++) {
-        int a[8], b[8];
-        for (int i = 0; i < n; i++) a[i] = b[i] = tests[k][i];
-        int ci = insertion(a, n);
-        int cs = selection(b, n);
-        printf("%-8s Insertion comparisons = %d, Selection comparisons = %d\n", name[k], ci, cs);
-    }
-    return 0;
-}`,
-out:`Best     Insertion comparisons = 7, Selection comparisons = 28
-Average  Insertion comparisons = 18, Selection comparisons = 28
-Worst    Insertion comparisons = 28, Selection comparisons = 28`,
-tbl:[["Insertion","O(n)","O(n²)","O(n²)","O(1)"],["Selection","O(n²)","O(n²)","O(n²)","O(1)"]],
-time:"Best / Average / Worst as shown in the table.",space:"O(1) extra space for both."},
+Boil Water
+Add Tea Leaves
+Add Milk
+Add Sugar
+Serve Tea
 
-{id:"p2",n:"2",title:"Two Sum (Sorted Array)",tag:"Time complexity · MSPA 1",
-q:`Given a 1-indexed array of integers that is already sorted in non-decreasing order, find two numbers such that they add up to a specific target. Return the indices [index1, index2], each incremented by one.
+Ordering Constraints:
 
-Input: numbers = [2,7,11,15], target = 9
-Output: [1,2]`,
-algo:["Keep one pointer at the start (left) and one at the end (right).","If the sum equals the target, print the 1-based indices.","If the sum is smaller, move left forward; if larger, move right backward.","Stop when the pointers meet."],
-code:String.raw`#include <stdio.h>
-
-int main() {
-    int n, target;
-    printf("Enter n: ");
-    scanf("%d", &n);
-    int a[n];
-    printf("Enter %d sorted numbers: ", n);
-    for (int i = 0; i < n; i++) scanf("%d", &a[i]);
-    printf("Enter target: ");
-    scanf("%d", &target);
-
-    int left = 0, right = n - 1;
-    while (left < right) {
-        int sum = a[left] + a[right];
-        if (sum == target) {
-            printf("[%d, %d]\n", left + 1, right + 1);
-            return 0;
-        } else if (sum < target) left++;
-        else right--;
-    }
-    printf("No pair found\n");
-    return 0;
-}`,
-out:`Enter n: 4
-Enter 4 sorted numbers: 2 7 11 15
-Enter target: 9
-[1, 2]`,
-time:"O(n). Each pointer moves at most n steps. (Brute force would be O(n²).)",space:"O(1)."},
-
-{id:"p3",n:"3",title:"Reverse a String",tag:"Time complexity · MSPA 1",
-q:`Write a function that reverses a string. The input string is given as an array of characters s. Analyze its time complexity using the brute force approach and the two pointers approach.
-
-Input: s = ["h","e","l","l","o"]
-Output: ["o","l","l","e","h"]`,
-algo:["Brute force: copy characters from the end into a temporary array, then copy back.","Two pointers: swap s[left] and s[right], move left up and right down until they cross."],
-code:String.raw`#include <stdio.h>
-#include <string.h>
-
-void reverseBrute(char s[], int n) {
-    char temp[100];
-    for (int i = 0; i < n; i++) temp[i] = s[n - 1 - i];
-    for (int i = 0; i < n; i++) s[i] = temp[i];
-}
-
-void reverseTwoPointers(char s[], int n) {
-    for (int l = 0, r = n - 1; l < r; l++, r--) {
-        char t = s[l];
-        s[l] = s[r];
-        s[r] = t;
-    }
-}
-
-int main() {
-    char a[] = "hello", b[] = "hello";
-    int n = strlen(a);
-
-    reverseBrute(a, n);
-    reverseTwoPointers(b, n);
-
-    printf("Brute force  : %s\n", a);
-    printf("Two pointers : %s\n", b);
-    return 0;
-}`,
-out:`Brute force  : olleh
-Two pointers : olleh`,
-tbl:[["Brute force","O(n)","O(n)"],["Two pointers","O(n)","O(1)"]],tblHead:["Approach","Time","Space"],
-time:"Both are O(n). Two pointers does about n/2 swaps and needs no extra array.",space:"Brute force O(n), two pointers O(1)."},
-
-{id:"p4",n:"4",title:"Recursive Fibonacci",tag:"Recursion · MSPA 2",
-q:`Implement a recursive algorithm that calculates the Fibonacci of a number n and analyze its time complexity.
-
-f(n) = n  if n = 0 or n = 1
-f(n) = f(n-1) + f(n-2)  for n > 1`,
-algo:["Base case: if n is 0 or 1, return n.","Otherwise return fib(n-1) + fib(n-2).","Recurrence: T(n) = T(n-1) + T(n-2) + O(1), which grows exponentially."],
-code:String.raw`#include <stdio.h>
-
-int fib(int n) {
-    if (n == 0 || n == 1) return n;
-    return fib(n - 1) + fib(n - 2);
-}
-
-int main() {
-    int n;
-    printf("Enter n: ");
-    scanf("%d", &n);
-
-    printf("Fibonacci series: ");
-    for (int i = 0; i < n; i++) printf("%d ", fib(i));
-    printf("\nfib(%d) = %d\n", n, fib(n));
-    return 0;
-}`,
-out:`Enter n: 10
-Fibonacci series: 0 1 1 2 3 5 8 13 21 34
-fib(10) = 55`,
-time:"O(2ⁿ) (tight bound is O(φⁿ), φ ≈ 1.618). The same subproblems are recomputed many times.",space:"O(n), the depth of the recursion stack."},
-
-{id:"p5",n:"5",title:"Fractional Knapsack",tag:"Greedy · MSPA 2",
-q:`A truck can carry at most 100 kg. Each package has a weight and a value, and a package can be split. Implement the Fractional Knapsack algorithm to find the maximum total value that can be transported. Analyze its time complexity.
-
-Example: P1 (10 kg, ₹60), P2 (20 kg, ₹100), P3 (30 kg, ₹120), capacity 50 kg
-Maximum Total Value = ₹60 + ₹100 + ₹80 = ₹240`,
-algo:["Compute value/weight ratio for every package.","Sort packages by ratio in descending order.","Take whole packages while they fit.","For the first package that does not fit, take the fraction that fills the remaining capacity, then stop."],
-code:String.raw`#include <stdio.h>
-#include <stdlib.h>
-
-typedef struct { char name[4]; float w, v; } Item;
-
-int cmp(const void *a, const void *b) {
-    Item *x = (Item *)a, *y = (Item *)b;
-    float r1 = x->v / x->w, r2 = y->v / y->w;
-    return (r1 < r2) - (r1 > r2);      /* higher ratio first */
-}
-
-int main() {
-    Item it[] = {{"P1", 10, 60}, {"P2", 20, 100}, {"P3", 30, 120}};
-    int n = 3;
-    float cap = 50, total = 0;
-
-    qsort(it, n, sizeof(Item), cmp);
-
-    for (int i = 0; i < n && cap > 0; i++) {
-        if (it[i].w <= cap) {
-            cap -= it[i].w;
-            total += it[i].v;
-            printf("Select Package %s (%.0f kg, Rs %.0f)\n", it[i].name, it[i].w, it[i].v);
-            printf("Remaining capacity = %.0f kg\n", cap);
-        } else {
-            float val = it[i].v * cap / it[i].w;
-            printf("Take %.0f kg out of %.0f kg from Package %s\n", cap, it[i].w, it[i].name);
-            printf("Value obtained from %s = Rs %.0f\n", it[i].name, val);
-            total += val;
-            cap = 0;
-        }
-    }
-    printf("Maximum Total Value = Rs %.0f\n", total);
-    return 0;
-}`,
-out:`Select Package P1 (10 kg, Rs 60)
-Remaining capacity = 40 kg
-Select Package P2 (20 kg, Rs 100)
-Remaining capacity = 20 kg
-Take 20 kg out of 30 kg from Package P3
-Value obtained from P3 = Rs 80
-Maximum Total Value = Rs 240`,
-time:"O(n log n), dominated by sorting. The selection loop is O(n).",space:"O(1) extra (sorting in place)."},
-
-{id:"p6",n:"6",title:"Capacity to Ship Packages Within D Days",tag:"Greedy · MSPA 2",
-q:`A conveyor belt has packages that must be shipped within days days. The ith package has weight weights[i]. Each day we load packages in the given order without exceeding the ship capacity. Return the least capacity that ships everything within days.
-
-Input: weights = [1,2,3,4,5,6,7,8,9,10], days = 5
-Output: 15`,
-algo:["The answer lies between max(weights) and sum(weights).","Binary search on capacity. For a capacity mid, greedily load packages in order and count days needed (start a new day when the load would exceed mid).","If days needed ≤ days, try a smaller capacity (hi = mid); otherwise try larger (lo = mid + 1)."],
-code:String.raw`#include <stdio.h>
-
-/* greedy check: can we ship within 'days' using capacity 'cap'? */
-int canShip(int w[], int n, int days, int cap) {
-    int d = 1, load = 0;
-    for (int i = 0; i < n; i++) {
-        if (load + w[i] > cap) { d++; load = 0; }
-        load += w[i];
-    }
-    return d <= days;
-}
-
-int main() {
-    int w[] = {1, 2, 3, 4, 5, 6, 7, 8, 9, 10};
-    int n = 10, days = 5;
-
-    int lo = 0, hi = 0;
-    for (int i = 0; i < n; i++) {
-        if (w[i] > lo) lo = w[i];
-        hi += w[i];
-    }
-
-    while (lo < hi) {
-        int mid = (lo + hi) / 2;
-        if (canShip(w, n, days, mid)) hi = mid;
-        else lo = mid + 1;
-    }
-    printf("Least ship capacity = %d\n", lo);
-    return 0;
-}`,
-out:`Least ship capacity = 15`,
-time:"O(n · log(sum − max)). Each greedy check is O(n) and binary search takes log(sum) steps.",space:"O(1)."},
-
-{id:"p7",n:"7",title:"Best Time to Buy and Sell Stock",tag:"MSPA 3",
-q:`You are given an array prices where prices[i] is the price of a stock on the ith day. Choose a single day to buy and a different day in the future to sell to maximize profit. Return the maximum profit, or 0 if no profit is possible.`,
-algo:["Track the minimum price seen so far.","For each day, profit = price − minimum so far; update the best profit.","Update the minimum price. One pass is enough."],
-code:String.raw`#include <stdio.h>
-
-int maxProfit(int prices[], int n) {
-    int minPrice = prices[0], best = 0;
-    for (int i = 1; i < n; i++) {
-        if (prices[i] < minPrice) minPrice = prices[i];
-        else if (prices[i] - minPrice > best) best = prices[i] - minPrice;
-    }
-    return best;
-}
-
-int main() {
-    int prices[] = {7, 1, 5, 3, 6, 4};
-    int n = sizeof(prices) / sizeof(prices[0]);
-    printf("Maximum profit = %d\n", maxProfit(prices, n));
-    return 0;
-}`,
-out:`Maximum profit = 5`,
-time:"O(n), a single pass. (Brute force over all pairs is O(n²).)",space:"O(1)."},
-
-{id:"p8",n:"8",title:"Number of Islands",tag:"Backtracking (DFS) · MSPA 3",
-q:`Given an m × n binary grid of '1's (land) and '0's (water), return the number of islands. An island is formed by connecting adjacent lands horizontally or vertically.
-
-Input: grid = [["1","1","1","1","0"],["1","1","0","1","0"],["1","1","0","0","0"],["0","0","0","0","0"]]
-Output: 1`,
-algo:["Scan every cell of the grid.","When a '1' is found, increase the island count and run DFS from it.","DFS marks the cell as '0' (visited) and explores up, down, left, right.","Stop DFS at the boundary or at water."],
-code:String.raw`#include <stdio.h>
-
-#define M 4
-#define N 5
-
-char grid[M][N] = {
-    {'1','1','1','1','0'},
-    {'1','1','0','1','0'},
-    {'1','1','0','0','0'},
-    {'0','0','0','0','0'}
-};
-
-void dfs(int i, int j) {
-    if (i < 0 || j < 0 || i >= M || j >= N || grid[i][j] != '1') return;
-    grid[i][j] = '0';              /* mark visited */
-    dfs(i + 1, j);
-    dfs(i - 1, j);
-    dfs(i, j + 1);
-    dfs(i, j - 1);
-}
-
-int main() {
-    int count = 0;
-    for (int i = 0; i < M; i++)
-        for (int j = 0; j < N; j++)
-            if (grid[i][j] == '1') {
-                count++;
-                dfs(i, j);
-            }
-    printf("Number of islands = %d\n", count);
-    return 0;
-}`,
-out:`Number of islands = 1`,
-time:"O(m × n). Every cell is visited a constant number of times.",space:"O(m × n) in the worst case for the recursion stack."},
-
-{id:"p9",n:"9",title:"Letter Combinations of a Phone Number",tag:"Backtracking · MSPA 4",
-q:`Given a string containing digits from 2-9, return all possible letter combinations the number could represent (telephone keypad mapping). Return the answer in any order.
-
-Input: digits = "23"
-Output: ["ad","ae","af","bd","be","bf","cd","ce","cf"]
-
-Input: digits = "2"
-Output: ["a","b","c"]`,
-algo:["Map each digit to its letters (2 → abc, 3 → def, … 9 → wxyz).","Recursive function takes the current digit position.","For each letter of that digit, place it in the current combination and recurse to the next digit.","When all digits are used, print the combination, then backtrack to try the next letter."],
-code:String.raw`#include <stdio.h>
-#include <string.h>
-
-const char *map[] = {"", "", "abc", "def", "ghi", "jkl", "mno", "pqrs", "tuv", "wxyz"};
-char cur[20];
-
-void backtrack(char *digits, int i) {
-    if (digits[i] == '\0') {
-        printf("%s ", cur);
-        return;
-    }
-    for (const char *p = map[digits[i] - '0']; *p; p++) {
-        cur[i] = *p;
-        backtrack(digits, i + 1);
-    }
-}
-
-int main() {
-    char digits[15];
-    printf("Enter digits (2-9): ");
-    scanf("%14s", digits);
-
-    memset(cur, 0, sizeof(cur));
-    if (digits[0] != '\0') backtrack(digits, 0);
-    printf("\n");
-    return 0;
-}`,
-out:`Enter digits (2-9): 23
-ad ae af bd be bf cd ce cf`,
-time:"O(4ⁿ · n), where n is the number of digits. Each digit has at most 4 letters and each combination takes O(n) to print.",space:"O(n) for the recursion depth and the current combination."},
-
-{id:"p10",n:"10",title:"N-Queens",tag:"Backtracking · MSPA 4",
-q:`Place N queens on an N × N chessboard such that no two queens threaten each other (same row, column or diagonal). Find all possible arrangements of N queens on the board.`,
-algo:["Place one queen per row, starting from row 0.","For the current row, try every column and check it is safe: no earlier queen in the same column or on a diagonal.","If safe, place the queen and recurse to the next row.","If all N rows are filled, print the board. Then backtrack and try the next column."],
-code:String.raw`#include <stdio.h>
-#include <stdlib.h>
-
-int n, pos[20], count = 0;   /* pos[row] = column of the queen */
-
-int isSafe(int row, int col) {
-    for (int i = 0; i < row; i++)
-        if (pos[i] == col || abs(pos[i] - col) == row - i)
-            return 0;
-    return 1;
-}
-
-void solve(int row) {
-    if (row == n) {
-        count++;
-        printf("Solution %d:\n", count);
-        for (int i = 0; i < n; i++) {
-            for (int j = 0; j < n; j++)
-                printf("%c ", pos[i] == j ? 'Q' : '.');
-            printf("\n");
-        }
-        printf("\n");
-        return;
-    }
-    for (int col = 0; col < n; col++)
-        if (isSafe(row, col)) {
-            pos[row] = col;
-            solve(row + 1);
-        }
-}
-
-int main() {
-    printf("Enter N: ");
-    scanf("%d", &n);
-    solve(0);
-    printf("Total solutions = %d\n", count);
-    return 0;
-}`,
-out:`Enter N: 4
-Solution 1:
-. Q . .
-. . . Q
-Q . . .
-. . Q .
-
-Solution 2:
-. . Q .
-Q . . .
-. . . Q
-. Q . .
-
-Total solutions = 2`,
-time:"O(N!) in the worst case. Row 0 has N choices, row 1 at most N−1, and so on; pruning cuts most branches.",space:"O(N) for the pos array and the recursion depth."},
-
-{id:"pp",n:"★",title:"Practice: Is Subsequence",tag:"Two pointers practice problem",
-q:`Given two strings s and t, return true if s is a subsequence of t, or false otherwise. A subsequence is formed by deleting some (possibly none) characters without changing the relative order of the rest ("ace" is a subsequence of "abcde" but "aec" is not).
-
-Input: s = "abc", t = "ahbgdc"
-Output: true`,
-algo:["Pointer i on s, pointer j on t.","Move j through t one character at a time; when t[j] equals s[i], move i forward.","If i reaches the end of s, every character was found in order: true. Otherwise false."],
-code:String.raw`#include <stdio.h>
-
-int isSubsequence(char *s, char *t) {
-    int i = 0;
-    for (int j = 0; s[i] && t[j]; j++)
-        if (s[i] == t[j]) i++;
-    return s[i] == '\0';
-}
-
-int main() {
-    char s[] = "abc", t[] = "ahbgdc";
-    printf("%s\n", isSubsequence(s, t) ? "true" : "false");
-    return 0;
-}`,
-out:`true`,
-time:"O(n), where n = length of t. One pass with two pointers.",space:"O(1)."}
+Boil Water -> Add Tea Leaves
+Add Tea Leaves -> Add Milk
+Add Milk -> Add Sugar
+Add Sugar -> Serve Tea`,
+afterOut:`<h4>Difference Between Total-Order and Partial-Order Planning</h4>
+<p>In a genuinely partial-order plan, independent actions such as adding milk and sugar may be performed in either order, if the domain permits.</p>`,
+conclusion:`<p>Thus, a simplified planning system was implemented to represent tea preparation actions and their ordering constraints.</p>
+<p class="note">Note: Your supplied code actually defines a fully ordered sequence and prints it. It demonstrates ordering constraints but does not implement a complete Partial-Order Planning algorithm.</p>`}
 ];
 
 const esc=s=>s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
 document.getElementById("links").innerHTML=P.map(p=>`<a href="#${p.id}"><b>${p.n}</b>${p.title}</a>`).join("");
-document.getElementById("content").innerHTML=P.map((p,k)=>{
-  const head=p.tblHead||(p.tbl&&p.tbl[0].length===5?["Algorithm","Best","Average","Worst","Space"]:null);
-  const tbl=p.tbl?`<table><tr>${head.map(h=>`<th>${h}</th>`).join("")}</tr>${p.tbl.map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join("")}</tr>`).join("")}</table>`:"";
-  return `<section id="${p.id}">
-<h3>${p.id==="pp"?"":"Practical "}${p.n==="★"?"":p.n+". "}${p.title}</h3>
-<p class="tag">${p.tag}</p>
-<h4>Question</h4><div class="q">${esc(p.q)}</div>
+document.getElementById("content").innerHTML=P.map((p,k)=>`<section id="${p.id}">
+<h3>Practical ${p.n}: ${p.title}</h3>
+<h4>Aim</h4><div class="aim">${esc(p.aim)}</div>
+<h4>Theory</h4>${p.theory}
 <h4>Algorithm</h4><ol>${p.algo.map(a=>`<li>${esc(a)}</li>`).join("")}</ol>
-<h4>C solution</h4><div class="wrap"><pre><code>${esc(p.code)}</code></pre><button type="button" data-k="${k}">Copy</button></div>
-<h4>Sample output</h4><pre class="out">${esc(p.out)}</pre>
-<h4>Complexity</h4>${tbl}<ul><li><b>Time:</b> ${p.time}</li><li><b>Space:</b> ${p.space}</li></ul>
-</section>`}).join("");
+<h4>Python Code</h4><div class="wrap"><pre><code>${esc(p.code)}</code></pre><button class="copy" type="button" data-k="${k}">Copy</button></div>
+${p.afterCode||""}
+${p.out?`<h4>${p.outTitle||"Expected Output"}</h4><pre class="out">${esc(p.out)}</pre>`:""}
+${p.afterOut||""}
+<h4>Conclusion</h4>${p.conclusion}
+</section>`).join("");
 document.addEventListener("click",e=>{
   const b=e.target.closest("button[data-k]");if(!b)return;
   navigator.clipboard.writeText(P[b.dataset.k].code).then(()=>{b.textContent="Copied";setTimeout(()=>b.textContent="Copy",1500)});
