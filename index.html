@@ -183,7 +183,25 @@ while open_list:
         if h[node] < h[current]:
             current = node
     open_list.remove(current)
-    visited.append(current)`,
+    visited.append(current)
+    if current == goal:
+        break
+    # 3. Add unvisited neighbors to open_list and record their parent
+    for neighbor in graph[current]:
+        if neighbor not in visited and neighbor not in open_list:
+            open_list.append(neighbor)
+            parent[neighbor] = current
+
+# 4. Backtrack from goal to start using parent dictionary
+path = []
+curr = goal
+while curr is not None:
+    path.append(curr)
+    curr = parent[curr]
+path.reverse()
+
+print("Visited Nodes:", visited)
+print("Path:", path)`,
 afterCode:`<h4>Dry Run</h4>
 <table>
 <tr><th>Iteration</th><th>Open list before selection</th><th>Selected node</th></tr>
