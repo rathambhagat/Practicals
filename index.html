@@ -266,7 +266,33 @@ while open_list:
     visited.append(current)
     if current == goal:
         break
-    row, col = current`,
+    row, col = current
+    # 2. Check all 4 directions: Up, Down, Left, Right
+    for dr, dc in [(-1, 0), (1, 0), (0, -1), (0, 1)]:
+        nr, nc = row + dr, col + dc
+        neighbor = (nr, nc)
+
+        # Stay inside 3x3 grid and avoid 'X' obstacles
+        if 0 <= nr < len(grid) and 0 <= nc < len(grid[0]) and grid[nr][nc] != 'X':
+            new_cost = cost[current] + grid[nr][nc]
+
+            # Update if never visited or if we found a cheaper path
+            if neighbor not in cost or new_cost < cost[neighbor]:
+                cost[neighbor] = new_cost
+                parent[neighbor] = current
+                if neighbor not in open_list and neighbor not in visited:
+                    open_list.append(neighbor)
+
+# 3. Reconstruct optimal path
+path = []
+curr = goal
+while curr is not None:
+    path.append(curr)
+    curr = parent[curr]
+path.reverse()
+
+print("Optimal Path:", path)
+print("Total Cost:", cost[goal])`,
 outTitle:"Expected Output",
 out:`Optimal Path: [(0, 0), (1, 0), (2, 0), (2, 1), (2, 2)]
 Total Cost: 4`,
