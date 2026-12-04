@@ -352,7 +352,29 @@ for i in range(1000):
     conflicted = []
     for region in graph:
         if count_conflicts(region, assignment[region]) > 0:
-            conflicted.append(region)`,
+            conflicted.append(region)
+    # Stop early if zero conflicts remain
+    if not conflicted:
+        break
+
+    # Pick a random conflicted region
+    var = random.choice(conflicted)
+
+    # Find the color that minimizes conflicts for this region
+    best_color = assignment[var]
+    min_conf = count_conflicts(var, best_color)
+
+    for c in colors:
+        conf = count_conflicts(var, c)
+        if conf <= min_conf:
+            min_conf = conf
+            best_color = c
+
+    assignment[var] = best_color
+
+print("Final Map Coloring:")
+for region, color in assignment.items():
+    print(region, ":", color)`,
 outTitle:"Possible Output",
 out:`Final Map Coloring:
 A : Blue
@@ -691,7 +713,11 @@ path = []
 current = goal
 while current is not None:
     path.append(current)
-    current = parent[current]`,
+    current = parent[current]
+path.reverse()
+
+print("Metro Route:", path)
+print("Total Travel Time:", time, "minutes")`,
 afterCode:`<h4>Dry Run</h4>
 <table>
 <tr><th>Current state</th><th>Accumulated time</th></tr>
